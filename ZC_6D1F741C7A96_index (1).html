@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChefScale - Professional Recipe Rescaler</title>
+  <meta name="description" content="Calculate and rescale recipe portions and ingredient quantities from 5 to 10 or any servings with mathematical precision." />
+  <!-- Standalone linked stylesheet -->
+  <link rel="stylesheet" href="./ZC_6D1F741C7A96_style.css" />
+</head>
+<body>
+
+  <!-- Top Sticky Navigation Bar -->
+  <header class="site-header">
+    <div class="header-container">
+      <!-- Creative Handcrafted Logo -->
+      <a href="#" class="brand-logo" aria-label="ChefScale Home">
+        <div class="logo-icon-wrap">
+          <div class="logo-badge">
+            <svg viewBox="0 0 48 48" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Chef Toque Hat -->
+              <path d="M16 22C13.5 22 12 19.5 12 17C12 14.5 14 12.5 17 12.5C17.5 12.5 18 12.6 18.5 12.8C19.5 9.5 22 7 24 7C26 7 28.5 9.5 29.5 12.8C30 12.6 30.5 12.5 31 12.5C34 12.5 36 14.5 36 17C36 19.5 34.5 22 32 22" stroke="#FDE68A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#D97706" fill-opacity="0.3" />
+              <rect x="15" y="22" width="18" height="4" rx="1.5" stroke="#FBBF24" stroke-width="2" fill="#F59E0B" />
+              <!-- Balance Scale Center Pillar -->
+              <line x1="24" y1="26" x2="24" y2="42" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round" />
+              <!-- Scale Balance Beam -->
+              <path d="M10 32C17 30 31 30 38 32" stroke="#FDE68A" stroke-width="2.2" stroke-linecap="round" />
+              <circle cx="24" cy="31" r="2" fill="#D97706" stroke="#FEF3C7" stroke-width="1" />
+              <!-- Left Pan (Base portions) -->
+              <path d="M9 32L7 38H15L13 32" stroke="#FBBF24" stroke-width="1.5" stroke-linejoin="round" />
+              <path d="M7 38C7 40 15 40 15 38" stroke="#FBBF24" stroke-width="1.5" fill="#D97706" fill-opacity="0.4" />
+              <circle cx="11" cy="35" r="1.5" fill="#34D399" />
+              <!-- Right Pan (Scaled portions) -->
+              <path d="M35 32L33 38H41L39 32" stroke="#FBBF24" stroke-width="1.5" stroke-linejoin="round" />
+              <path d="M33 38C33 40 41 40 41 38" stroke="#FBBF24" stroke-width="1.5" fill="#D97706" fill-opacity="0.4" />
+              <circle cx="36" cy="35.5" r="1.2" fill="#FB923C" />
+              <circle cx="38.5" cy="34" r="1.2" fill="#F87171" />
+              <!-- Scale Base Pedestal -->
+              <path d="M17 42H31" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+        <div class="logo-text-wrap">
+          <div class="logo-title">Chef<span>Scale</span></div>
+          <div class="logo-tagline">Mise en Place &bull; Culinary Precision</div>
+        </div>
+      </a>
+
+      <!-- Top Actions: Scenario Button & Recent Recipes Dropdown -->
+      <div class="header-actions">
+        <!-- 5 to 10 Challenge Button -->
+        <button type="button" id="quickChefScenarioBtn" class="action-dropdown-btn primary" title="Load 5 to 10 portions challenge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          <span>5 &rarr; 10 Servings Challenge</span>
+        </button>
+
+        <!-- Main Headings Top Control: Recent Recipes Dropdown -->
+        <div class="dropdown-relative">
+          <button type="button" id="recentRecipesBtn" class="action-dropdown-btn" aria-haspopup="true" aria-expanded="false" title="View recently searched recipes">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Recent Recipes</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+
+          <!-- Dropdown Menu for Recent Recipes searched -->
+          <div id="recentDropdownMenu" class="dropdown-menu" role="menu">
+            <div class="dropdown-header">
+              <span>Searched History</span>
+              <button type="button" id="clearRecentsBtn" style="background:none; border:none; color:var(--color-primary); font-size:0.7rem; font-weight:700; cursor:pointer;">Clear</button>
+            </div>
+            <ul id="recentDropdownList" class="dropdown-list">
+              <!-- Dynamically populated from localStorage -->
+            </ul>
+          </div>
+        </div>
+
+        <!-- Reset Button -->
+        <button type="button" id="resetFormBtn" class="action-dropdown-btn" title="Reset form to blank">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>Reset</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Headings at Top of Page: Recipe Categories & List They Are Containing -->
+  <nav class="category-nav-bar" aria-label="Recipe Categories">
+    <div class="category-nav-container">
+      <div class="category-nav-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        <span>Recipe Types:</span>
+      </div>
+      <div id="categoryPillsContainer" style="display:flex; align-items:center; gap:0.4rem;">
+        <!-- Categories injected via JS -->
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Page -->
+  <main class="main-wrapper">
+
+    <!-- Chef Context Story Banner -->
+    <section class="chef-story-banner">
+      <div class="banner-content">
+        <div class="chef-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/></svg>
+          <span>Executive Chef Recipe Rescaler</span>
+        </div>
+        <h1 class="banner-title font-serif">
+          "I only know how to prepare for 5 people &mdash; now I must prepare for 10."
+        </h1>
+        <p class="banner-desc">
+          Cooking for a larger crowd shouldn't involve guesswork. ChefScale applies culinary math to rescale your 3 key ingredients proportionally, showing the exact new amounts and extra quantities you need to prepare.
+        </p>
+      </div>
+    </section>
+
+    <!-- Top Recipe Catalog Section: Which Type of Recipe & The List They Are Containing -->
+    <section class="catalog-section">
+      <div class="catalog-header">
+        <div class="catalog-title font-serif">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/></svg>
+          <span>Recipe Catalog &bull; Select a dish to load into the scaler:</span>
+        </div>
+      </div>
+      <div id="recipeCatalogGrid" class="catalog-grid">
+        <!-- Dynamically populated list based on current active category -->
+      </div>
+    </section>
+
+    <!-- Validation Error Alert Banner (Checklist 4: Show a message, and no result, if either servings number is empty, zero or negative) -->
+    <div id="alertBanner" class="alert-banner" role="alert">
+      <div class="alert-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <div>
+        <div class="alert-title">Servings Input Error &mdash; Calculation Suppressed</div>
+        <div id="alertText" class="alert-text"></div>
+      </div>
+    </div>
+
+    <!-- Two-Column Interactive Kitchen Workspace -->
+    <div class="workspace-grid">
+
+      <!-- Left Column: Scaler Inputs Form -->
+      <section class="kitchen-card">
+        <div class="card-title-bar">
+          <h2 class="card-title font-serif">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+            <span>Recipe Scaling Inputs</span>
+          </h2>
+          <span style="font-size: 0.75rem; color: var(--color-text-muted);">Step 1: Enter Dish &amp; Portions</span>
+        </div>
+
+        <form id="recipeScaleForm">
+          <!-- Dish Name Input -->
+          <div class="form-group">
+            <label for="dishNameInput" class="form-label">
+              Dish Name <span class="req">*</span>
+            </label>
+            <input
+              type="text"
+              id="dishNameInput"
+              class="form-input"
+              required
+              placeholder="e.g., Creamy Tuscan Garlic Herb Fettuccine"
+              value="Creamy Tuscan Garlic Herb Fettuccine"
+            />
+          </div>
+
+          <!-- Servings Box -->
+          <div class="servings-box">
+            <div class="servings-header">
+              <span class="servings-title">Portions &amp; Servings (Greater than 0)</span>
+            </div>
+
+            <div class="servings-row">
+              <div>
+                <label for="baseServingsInput" class="form-label">
+                  Servings Recipe Makes <span class="req">*</span>
+                </label>
+                <input
+                  type="number"
+                  id="baseServingsInput"
+                  class="form-input"
+                  step="any"
+                  placeholder="e.g. 5"
+                  value="5"
+                />
+                <span style="font-size: 0.7rem; color: var(--color-text-muted); margin-top: 0.25rem; display: block;">
+                  Known portion (e.g. for 5 people)
+                </span>
+              </div>
+
+              <div>
+                <label for="targetServingsInput" class="form-label">
+                  Servings Wanted <span class="req">*</span>
+                </label>
+                <input
+                  type="number"
+                  id="targetServingsInput"
+                  class="form-input"
+                  step="any"
+                  placeholder="e.g. 10"
+                  value="10"
+                />
+                <span style="font-size: 0.7rem; color: var(--color-text-muted); margin-top: 0.25rem; display: block;">
+                  Desired guest count (e.g. for 10 people)
+                </span>
+              </div>
+            </div>
+
+            <!-- Quick multiplier targets -->
+            <div class="quick-targets-row">
+              <span style="font-size: 0.7rem; font-weight:700; text-transform:uppercase; color:var(--color-amber-dark); margin-right: 0.25rem;">
+                Quick:
+              </span>
+              <button type="button" class="target-badge-btn" data-target="10">Double (10)</button>
+              <button type="button" class="target-badge-btn" data-target="15">Triple (15)</button>
+              <button type="button" class="target-badge-btn" data-target="20">Quadruple (20)</button>
+              <button type="button" class="target-badge-btn" data-target="2.5">Half (2.5)</button>
+            </div>
+          </div>
+
+          <!-- Three Ingredients Specification -->
+          <div>
+            <div class="ingredients-section-title">
+              <span>Three Core Ingredients &amp; Original Quantities:</span>
+              <span style="font-weight: normal; color: var(--color-text-muted);">Must specify 3 items</span>
+            </div>
+
+            <!-- Ingredient 1 -->
+            <div class="ingredient-item-row">
+              <span class="ing-idx">1</span>
+              <input type="text" id="ing1Name" class="form-input" placeholder="Ingredient 1 name" value="Fresh Fettuccine Pasta" required />
+              <input type="number" id="ing1Amount" class="form-input" step="any" min="0" placeholder="Amount" value="500" required />
+              <input type="text" id="ing1Unit" class="form-input" placeholder="Unit" value="g" required />
+            </div>
+
+            <!-- Ingredient 2 -->
+            <div class="ingredient-item-row">
+              <span class="ing-idx">2</span>
+              <input type="text" id="ing2Name" class="form-input" placeholder="Ingredient 2 name" value="Heavy Cooking Cream" required />
+              <input type="number" id="ing2Amount" class="form-input" step="any" min="0" placeholder="Amount" value="350" required />
+              <input type="text" id="ing2Unit" class="form-input" placeholder="Unit" value="ml" required />
+            </div>
+
+            <!-- Ingredient 3 -->
+            <div class="ingredient-item-row">
+              <span class="ing-idx">3</span>
+              <input type="text" id="ing3Name" class="form-input" placeholder="Ingredient 3 name" value="Aged Parmigiano Reggiano" required />
+              <input type="number" id="ing3Amount" class="form-input" step="any" min="0" placeholder="Amount" value="150" required />
+              <input type="text" id="ing3Unit" class="form-input" placeholder="Unit" value="g" required />
+            </div>
+          </div>
+
+          <!-- Submit Button (Checklist 2: Button that shows the three ingredients with their new amounts) -->
+          <div style="margin-top: 1.5rem;">
+            <button type="submit" id="calculateBtn" class="scale-submit-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              <span>Calculate Scaled Ingredients</span>
+            </button>
+            <p style="text-align: center; font-size: 0.75rem; color: var(--color-text-muted); margin-top: 0.5rem;">
+              Applies exact formula: (Original Amount &times; Servings Wanted) &divide; Servings Recipe Makes
+            </p>
+          </div>
+        </form>
+      </section>
+
+      <!-- Right Column: Scaled Results (Checklist 3: Show each new amount worked out as formula) -->
+      <section>
+        <!-- Results Card -->
+        <div id="resultsCard" class="results-card">
+          <div class="results-header-banner">
+            <h3 id="resultDishName" class="results-dish-name font-serif"></h3>
+            <div class="results-servings-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span id="resultServingsText"></span>
+            </div>
+          </div>
+
+          <div class="results-body">
+            <h4 style="font-size: 0.9rem; font-weight: 700; color: var(--color-stone-dark); margin-bottom: 0.85rem;">
+              Rescaled Quantities (3 Ingredients):
+            </h4>
+
+            <!-- List of 3 scaled ingredients -->
+            <div id="resultIngredientsList"></div>
+
+            <!-- Chef Kitchen Actions -->
+            <div class="result-footer-actions">
+              <button type="button" id="copyTicketBtn" class="action-dropdown-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <span>Copy Kitchen Ticket</span>
+              </button>
+
+              <button type="button" id="printTicketBtn" class="action-dropdown-btn primary">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+                <span>Print Mise en Place</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Standby Placeholder Card (Visible when not calculated or when validation error occurs) -->
+        <div id="standbyCard" class="standby-card">
+          <div class="standby-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h3 class="standby-title font-serif">Prep Board Awaiting Scaling</h3>
+          <p class="standby-desc">
+            Enter your servings and ingredients, then press <strong>"Calculate Scaled Ingredients"</strong>.
+          </p>
+          <div style="background:var(--color-surface-subtle); border:1px solid var(--color-border); border-radius:var(--radius-md); padding:0.75rem; margin-top:1.25rem; font-family:var(--font-mono); font-size:0.75rem; color:var(--color-text-main);">
+            Formula: (Original &times; Wanted) &divide; Recipe Makes
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Clean Kitchen Footer -->
+  <footer class="site-footer">
+    <div>ChefScale &bull; Handcrafted for Executive Chefs &bull; All calculations run locally in the browser</div>
+  </footer>
+
+  <!-- Linked Standalone JavaScript File -->
+  <script src="./ZC_6D1F741C7A96_script.js" defer></script>
+</body>
+</html>
